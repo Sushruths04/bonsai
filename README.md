@@ -27,19 +27,11 @@ Public repository: https://github.com/Sushruths04/bonsai
 Built with **OpenAI Codex**; see the commit history for Codex-attributed
 commits.
 
-Bonsai is a budget tracker *and* bill-splitter for people who don't track. You
-snap a photo of a grocery receipt; it reads every line item, tags each one
-(groceries, fresh, drinks, snacks, household, going out), and lets you **split
-each item with the people who were there** — the tomato is yours, the orange is
-your flatmate's, the fish is 50/50. Your budget only ever counts *your* share,
-and Bonsai keeps a running "who owes whom" balance.
-
-**Why it's not just another Splitwise:** Splitwise (and the dozens like it) split
-a *total*. Nobody splits the *receipt line by line* from a photo — which is what
-actually happens when you shop together. That per-item split, straight from OCR,
-is the novel bit. The dashboard then shows your category breakdown, a 3-month
-trend, and a calendar of what you spent each day. No moralising, no calorie
-counting — just *where the money actually went.*
+Bonsai is a budget tracker for people who don't track. You snap a photo of a
+grocery receipt; it reads every line item, tags each one (groceries, fresh,
+drinks, snacks, household, going out), and shows you the breakdown — percentages
+this month and a three-month trend — against a monthly budget. No moralising,
+no calorie counting. Just *where the money actually went.*
 
 ## The person I built it for
 
@@ -57,8 +49,7 @@ Receipt photo ──▶ MiniCPM-V 4.5 (on Modal, vLLM + guided JSON) ──▶ s
                          │
        Open Food Facts lookup ──▶ category per item (model fallback for unknowns)
                          │
-           review · split per person ──▶ SQLite ──▶ dashboard (your-share donut +
-                      3-month trend + budget) · balances (who owes whom) · calendar history
+                  review & fix ──▶ SQLite ──▶ dashboard (donut + 3-month trend + budget)
 ```
 
 - **OCR + extraction:** `openbmb/MiniCPM-V-4_5` — SOTA small-model document OCR.
