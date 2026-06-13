@@ -27,11 +27,12 @@ Public repository: https://github.com/Sushruths04/bonsai
 Built with **OpenAI Codex**; see the commit history for Codex-attributed
 commits.
 
-Bonsai is a budget tracker for people who don't track. You snap a photo of a
-grocery receipt; it reads every line item, tags each one (groceries, fresh,
-drinks, snacks, household, going out), and shows you the breakdown — percentages
-this month and a three-month trend — against a monthly budget. No moralising,
-no calorie counting. Just *where the money actually went.*
+Bonsai is a budget tracker and per-item bill splitter for people who don't
+track. You snap a photo of a grocery receipt; it reads every line item, tags
+each one (groceries, fresh, drinks, snacks, household, going out), and lets you
+split items by person before saving. Your dashboard counts only your share,
+tracks who owes whom, and shows the category breakdown, history, and three-month
+trend. No moralising, no calorie counting. Just *where the money actually went.*
 
 ## The person I built it for
 
@@ -49,7 +50,8 @@ Receipt photo ──▶ MiniCPM-V 4.5 (on Modal, vLLM + guided JSON) ──▶ s
                          │
        Open Food Facts lookup ──▶ category per item (model fallback for unknowns)
                          │
-                  review & fix ──▶ SQLite ──▶ dashboard (donut + 3-month trend + budget)
+           review · split per person ──▶ SQLite ──▶ dashboard (your-share donut +
+                      3-month trend + budget) · balances · calendar history
 ```
 
 - **OCR + extraction:** `openbmb/MiniCPM-V-4_5` — SOTA small-model document OCR.
